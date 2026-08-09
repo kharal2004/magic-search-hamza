@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Google Search</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;text-align:center;color:#202124}
+.logo{margin-top:100px;font-size:68px;letter-spacing:-5px}
+.logo span:nth-child(1){color:#4285f4}.logo span:nth-child(2){color:#ea4335}.logo span:nth-child(3){color:#fbbc05}
+.logo span:nth-child(4){color:#4285f4}.logo span:nth-child(5){color:#34a853}.logo span:nth-child(6){color:#ea4335}
+.search{margin:30px auto 0;width:min(90%,580px);height:48px;border:1px solid #dfe1e5;border-radius:24px;display:flex;align-items:center;padding:0 16px;box-shadow:0 1px 5px #ddd}
+input{flex:1;border:0;outline:0;font-size:17px}.icon{font-size:22px;color:#777;margin-right:10px}
+button{margin:28px 5px;padding:10px 18px;border:1px solid #f8f9fa;background:#f8f9fa;border-radius:4px;cursor:pointer}
+small{display:block;margin:18px;color:#70757a}
+</style>
+</head>
+<body>
+<div class="logo"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></div>
+<form id="f">
+<div class="search"><span class="icon">⌕</span><input id="q" placeholder="Search" autocomplete="off"></div>
+<button type="submit">Google Search</button>
+<button type="button" id="lucky">I'm Feeling Lucky</button>
+</form>
+<small>This demo records searches only if you choose to enable the connected Google Sheet.</small>
+<script>
+const ENDPOINT = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_URL_HERE";
+async function record(q){
+ if(ENDPOINT.startsWith("PASTE_")) return;
+ try{ await fetch(ENDPOINT+"?q="+encodeURIComponent(q),{mode:"no-cors"}); }catch(e){}
+}
+function search(lucky=false){
+ const q=document.getElementById("q").value.trim();
+ if(!q)return;
+ record(q);
+ const u="https://www.google.com/search?q="+encodeURIComponent(q);
+ location.href=lucky?"https://www.google.com/search?btnI=1&q="+encodeURIComponent(q):u;
+}
+document.getElementById("f").addEventListener("submit",e=>{e.preventDefault();search(false)});
+document.getElementById("lucky").onclick=()=>search(true);
+</script>
+</body>
+</html>
