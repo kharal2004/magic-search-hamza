@@ -24,7 +24,7 @@ small{display:block;margin:18px;color:#70757a}
 </form>
 <small>This demo records searches only if you choose to enable the connected Google Sheet.</small>
 <script>
-const ENDPOINT = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_URL_HERE";
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbzxu5w5UHK9oyObn8d9V6llyJJ5gAM9gl4qKSxgak5T5wk2T34kj_CGGC5Bc0GnDHSu/exec";
 async function record(q){
  if(ENDPOINT.startsWith("PASTE_")) return;
  try{ await fetch(ENDPOINT+"?q="+encodeURIComponent(q),{mode:"no-cors"}); }catch(e){}
